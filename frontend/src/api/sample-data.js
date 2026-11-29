@@ -24,13 +24,13 @@ const participants = [
   ["Gabrielle Tan", "09391234567", "gabrielle@example.com", "Sorsogon City", "Mazda RX-8", "OPQ 3456", "Exhibitor", "Confirmed", 1500],
   ["Henry Valdez", "09401234567", "henry@example.com", "Matnog, Sorsogon", "Ford Focus RS", "RST 4567", "VIP", "Cancelled", 0],
   ["Irene Cabrera", "09411234567", "irene@example.com", "Barcelona, Sorsogon", "Nissan GT-R", "UVW 5678", "Competitor", "Confirmed", 2500],
-]
+];
 
 const fees = {
   Exhibitor: 1500,
   Competitor: 2500,
   VIP: 5000,
-}
+};
 
 const registrations = participants.map((person, index) => {
   const [
@@ -43,20 +43,20 @@ const registrations = participants.map((person, index) => {
     registrationType,
     status,
     amountPaid,
-  ] = person
+  ] = person;
 
-  const registrationFee = fees[registrationType]
+  const registrationFee = fees[registrationType];
 
   const paymentStatus =
     amountPaid === 0
       ? "Unpaid"
       : amountPaid >= registrationFee
         ? "Paid"
-        : "Partial"
+        : "Partial";
 
   return {
-    id: 'sample-${index + 1}',
-    registrationNumber: 'CS27-${String(index + 1).padStart(4, "0")}',
+    id: `sample-${index + 1}`,
+    registrationNumber: `CS27-${String(index + 1).padStart(4, "0")}`,
     registrationDate: new Date(
       Date.UTC(2027, 1, 10 + index, 8, 30)
     ).toISOString(),
@@ -71,8 +71,8 @@ const registrations = participants.map((person, index) => {
     registrationFee,
     amountPaid,
     paymentStatus,
-  }
-})
+  };
+});
 
 export async function getRegistrations({
   participantName = "",
@@ -82,28 +82,30 @@ export async function getRegistrations({
   page = 1,
   pageSize = 5,
 } = {}) {
-  // TEMPORARY: Simulate a 2-second API response
-  //await new Promise((resolve) => setTimeout(resolve, 2000))
+ //throw new Error("Unable to connect to the registration service.");
 
-  const searchTerm = (participantName || search).toLowerCase().trim()
+  // TEMPORARY: Simulate a 2-second API response
+  // await new Promise((resolve) => setTimeout(resolve, 2000));
+
+  const searchTerm = (participantName || search).toLowerCase().trim();
 
   const filtered = registrations.filter((registration) => {
     const matchesName = registration.participantName
       .toLowerCase()
-      .includes(searchTerm)
+      .includes(searchTerm);
 
     const matchesType =
-      type === "All" || registration.registrationType === type
+      type === "All" || registration.registrationType === type;
 
     const matchesStatus =
-      status === "All" || registration.status === status
+      status === "All" || registration.status === status;
 
-    return matchesName && matchesType && matchesStatus
-  })
+    return matchesName && matchesType && matchesStatus;
+  });
 
-  const totalCount = filtered.length
-  const totalPages = Math.ceil(totalCount / pageSize)
-  const startIndex = (page - 1) * pageSize
+  const totalCount = filtered.length;
+  const totalPages = Math.ceil(totalCount / pageSize);
+  const startIndex = (page - 1) * pageSize;
 
   return {
     items: filtered.slice(startIndex, startIndex + pageSize),
@@ -111,24 +113,24 @@ export async function getRegistrations({
     pageSize,
     totalCount,
     totalPages,
-  }
+  };
 }
 
 export async function getSummary() {
   // TEMPORARY: Simulate a 2-second API response
-  //await new Promise((resolve) => setTimeout(resolve, 2000))
+  // await new Promise((resolve) => setTimeout(resolve, 2000));
 
-  const totalRegistrations = registrations.length
+  const totalRegistrations = registrations.length;
 
   const totalFees = registrations.reduce(
     (total, item) => total + item.registrationFee,
     0
-  )
+  );
 
   const totalPayments = registrations.reduce(
     (total, item) => total + item.amountPaid,
     0
-  )
+  );
 
   return {
     totalRegistrations,
@@ -139,5 +141,5 @@ export async function getSummary() {
     totalFees,
     totalPayments,
     uncollectedPayments: totalFees - totalPayments,
-  }
+  };
 }

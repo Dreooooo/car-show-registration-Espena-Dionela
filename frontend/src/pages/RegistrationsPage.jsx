@@ -20,6 +20,7 @@ export default function RegistrationsPage() {
   const [type, setType] = useState('All')
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(5)
+  const [retryCount, setRetryCount] = useState(0)
 
   const [registrations, setRegistrations] = useState({
     items: [],
@@ -78,7 +79,7 @@ export default function RegistrationsPage() {
     return () => {
       active = false
     }
-  }, [debouncedSearch, status, type, page, pageSize])
+  }, [debouncedSearch, status, type, page, pageSize, retryCount])
 
   const updateSearch = (value) => {
     setSearch(value)
@@ -111,6 +112,10 @@ export default function RegistrationsPage() {
     setPage(1)
   }
 
+  const retryLoading = () => {
+    setRetryCount((count) => count + 1)
+  }
+
   return (
     <main className="registrations-page">
       <header className="registrations-header">
@@ -135,13 +140,31 @@ export default function RegistrationsPage() {
         />
 
         {error && (
-          <p role="alert" className="registrations-error">
-            Failed to load registrations: {error}
-          </p>
+          <div
+            role="alert"
+            className="mb-4 rounded-lg border border-red-300 bg-red-50 p-4 text-red-700"
+          >
+            <p className="font-semibold">
+              Failed to load registrations.
+            </p>
+            <p className="mt-1 text-sm">{error}</p>
+
+            <button
+              type="button"
+              onClick={retryLoading}
+              className="mt-3 rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+            >
+              Try Again
+            </button>
+          </div>
         )}
 
-        {/* Only the registration table scrolls */}
-        <div className="h-[420px] overflow-y-auto overflow-x-auto">
+        {/* Table height adjusts based on rows per page */}
+        <div
+          className={`${
+            pageSize === 5 ? 'h-[480px]' : 'h-[420px]'
+          } overflow-y-auto overflow-x-auto`}
+        >
           <RegistrationTable
             items={registrations.items ?? []}
             loading={loading}
