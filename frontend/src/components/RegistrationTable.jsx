@@ -34,14 +34,26 @@ export default function RegistrationTable({ items = [], loading }) {
         <tbody className="divide-y">
           {loading ? (
             <tr>
-              <td colSpan="8" className="p-6 text-center text-gray-400">
-                Loading registrations...
+              <td colSpan={8} className="p-10 text-center">
+                <div className="flex flex-col items-center gap-3">
+                  <div className="w-7 h-7 border-4 border-gray-200 border-t-gray-700 rounded-full animate-spin" />
+                  <p className="text-gray-500">
+                    Loading registrations...
+                  </p>
+                </div>
               </td>
             </tr>
           ) : items.length === 0 ? (
             <tr>
-              <td colSpan="8" className="p-6 text-center text-gray-400">
-                No matching registrations found.
+              <td colSpan={8} className="p-10 text-center">
+                <div className="flex flex-col items-center gap-2">
+                  <p className="text-base font-semibold text-gray-700">
+                    No registrations found
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    There are no registrations matching your search or filters.
+                  </p>
+                </div>
               </td>
             </tr>
           ) : (
