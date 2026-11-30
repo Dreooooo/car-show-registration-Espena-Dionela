@@ -1,4 +1,4 @@
-const BASE_URL = "http://100.100.130.37:5205/api/registrations";
+const BASE_URL = "http://localhost:5205/api/registrations";
 
 export async function getRegistrations({
   participantName = "",
